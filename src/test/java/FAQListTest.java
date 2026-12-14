@@ -1,7 +1,6 @@
 import pages.HomePageScooter;
 import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
-import org.openqa.selenium.WebElement;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
@@ -14,6 +13,8 @@ import static org.junit.Assert.*;
 public class FAQListTest {
 
     private WebDriver driver;
+    private HomePageScooter objHomePage;
+
     private final String question;
     private final String answerFragment;
 
@@ -39,16 +40,16 @@ public class FAQListTest {
     @Before
     public void setWebDriver() {
         driver = new ChromeDriver();
+        driver.get("https://qa-scooter.praktikum-services.ru/");
+        objHomePage = new HomePageScooter(driver);
     }
 
     // Проверка выпадающего списка FAQ на главной странице
     @Test
     public void faqListTestChrome() {
-        driver.get("https://qa-scooter.praktikum-services.ru/");
-        HomePageScooter objHomePage = new HomePageScooter(driver);
-        WebElement faqElement = objHomePage.elementInFAQ(question);
-        assertNotNull("Вопрос '"+question+"' отсутствует в списке FAQ", faqElement);
-        if (faqElement != null) {
+        boolean isQuestionPresent = objHomePage.isQuestionInFAQ(question);
+        assertTrue("Вопрос '"+question+"' отсутствует в списке FAQ", isQuestionPresent);
+        if (isQuestionPresent) {
             assertTrue("Вопрос '"+question+"' не раскрывается",
                     objHomePage.isQuestionExpandAfterClick(question));
             String faqAnswer = objHomePage.faqAnswer(question);

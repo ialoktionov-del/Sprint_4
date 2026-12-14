@@ -54,6 +54,12 @@ public class HomePageScooter {
         return null;
     }
 
+    // присутствует ли искомый вопрос в списке FAQ
+    public boolean isQuestionInFAQ(String question) {
+        WebElement faqElement = elementInFAQ(question);
+        return faqElement != null;
+    }
+
     // проверить, что после нажатия на вопрос из FAQ он раскрывается
     public boolean isQuestionExpandAfterClick(String question) {
         if (!driver.findElements(cookieButton).isEmpty()) {  // закрыть окно принятия куки

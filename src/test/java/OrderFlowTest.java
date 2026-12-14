@@ -14,6 +14,8 @@ import static org.junit.Assert.*;
 public class OrderFlowTest {
 
     private WebDriver driver;
+    private HomePageScooter objHomePage;
+    private OrderPageScooter objOrderPage;
 
     private final boolean isOrderButtonBottom;  // нажимается кнопка "Заказать" внизу или вверху страницы
     private final String firstName;
@@ -58,19 +60,19 @@ public class OrderFlowTest {
     @Before
     public void setWebDriver() {
         driver = new ChromeDriver();
+        driver.get("https://qa-scooter.praktikum-services.ru/");
+        objHomePage = new HomePageScooter(driver);
+        objOrderPage = new OrderPageScooter(driver);
     }
 
     // Позитивный сценарий теста заказа самоката
     @Test
     public void orderFlowTest() {
-        driver.get("https://qa-scooter.praktikum-services.ru/");
-        HomePageScooter objHomePage = new HomePageScooter(driver);
         if (isOrderButtonBottom) {
             objHomePage.clickOrderButtonBottom();
         } else {
             objHomePage.clickOrderButtonTop();
         }
-        OrderPageScooter objOrderPage = new OrderPageScooter(driver);
         assertTrue("Форма заказа не отображается", objOrderPage.isOrderFormPresent());
         boolean isOrderPlaced = objOrderPage.isOrderPlacedWindowAppearAfterFormFill(firstName, secondName, address,
                 metroStation, phone, date, rentTermOptionNumber, isBlack, isGrey, comment);
