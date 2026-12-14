@@ -1,4 +1,4 @@
-package PageObject;
+package pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -13,6 +13,8 @@ public class OrderPageScooter {
 
     private WebDriver driver;
 
+    // форма заказа
+    private By orderForm = By.xpath(".//div[contains(@class, 'Order_Form')]");
     // поле ввода имени
     private By firstNameInput = By.xpath(".//input[@placeholder='* Имя']");
     // поле ввода фамилиии
@@ -57,9 +59,14 @@ public class OrderPageScooter {
         this.driver = driver;
     }
 
+    //
+    public boolean isOrderFormPresent() {
+        return !driver.findElements(orderForm).isEmpty();
+    }
+
     // заполнить форму заказа, подтвердить и проверить,
     // появилось ли всплывающее окно с сообщением об успешном создании заказа
-    public boolean orderPlacedWindowAppearAfterFormFill(String firstName, String secondName,
+    public boolean isOrderPlacedWindowAppearAfterFormFill(String firstName, String secondName,
                                                         String address, String metroStation,
                                                         String phone, String date,
                                                         int rentTermOptionNumber, boolean isBlack,

@@ -1,10 +1,11 @@
-import PageObject.HomePageScooter;
-import PageObject.OrderPageScooter;
+import pages.HomePageScooter;
+import pages.OrderPageScooter;
 import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
+import org.junit.Before;
 import org.junit.After;
 import org.junit.Test;
 import static org.junit.Assert.*;
@@ -14,7 +15,7 @@ public class OrderFlowTest {
 
     private WebDriver driver;
 
-    private  final boolean isOrderButtonBottom;  // нажимается кнопка "Заказать" внизу или вверху страницы
+    private final boolean isOrderButtonBottom;  // нажимается кнопка "Заказать" внизу или вверху страницы
     private final String firstName;
     private final String secondName;
     private final String address;
@@ -26,8 +27,8 @@ public class OrderFlowTest {
     private final boolean isGrey;
     private final String comment;
 
-    public OrderFlowTest(boolean isOrderButtonBottom, String firstName, String secondName,
-                         String address, String metroStation, String phone, String date,
+    public OrderFlowTest(boolean isOrderButtonBottom, String firstName,
+                         String secondName, String address, String metroStation, String phone, String date,
                          int rentTermOptionNumber, boolean isBlack, boolean isGrey, String comment) {
         this.isOrderButtonBottom = isOrderButtonBottom;
         this.firstName = firstName;
@@ -54,27 +55,14 @@ public class OrderFlowTest {
         };
     }
 
-    // Позитивный сценарий теста заказа самоката в Google Chrome
-    @Test
-    public void orderFlowTestChrome() {
+    @Before
+    public void setWebDriver() {
         driver = new ChromeDriver();
-        driver.get("https://qa-scooter.praktikum-services.ru/");
-        HomePageScooter objHomePage = new HomePageScooter(driver);
-        if (isOrderButtonBottom) {
-            objHomePage.clickOrderButtonBottom();
-        } else {
-            objHomePage.clickOrderButtonTop();
-        }
-        OrderPageScooter objOrderPage = new OrderPageScooter(driver);
-        boolean isOrderPlaced = objOrderPage.orderPlacedWindowAppearAfterFormFill(firstName, secondName, address,
-                metroStation, phone, date, rentTermOptionNumber, isBlack, isGrey, comment);
-        assertTrue(isOrderPlaced);
     }
 
-    // Позитивный сценарий теста заказа самоката в Firefox
+    // Позитивный сценарий теста заказа самоката
     @Test
-    public void orderFlowTestFirefox() {
-        driver = new FirefoxDriver();
+    public void orderFlowTest() {
         driver.get("https://qa-scooter.praktikum-services.ru/");
         HomePageScooter objHomePage = new HomePageScooter(driver);
         if (isOrderButtonBottom) {
@@ -83,9 +71,10 @@ public class OrderFlowTest {
             objHomePage.clickOrderButtonTop();
         }
         OrderPageScooter objOrderPage = new OrderPageScooter(driver);
-        boolean isOrderPlaced = objOrderPage.orderPlacedWindowAppearAfterFormFill(firstName, secondName, address,
+        assertTrue("Форма заказа не отображается", objOrderPage.isOrderFormPresent());
+        boolean isOrderPlaced = objOrderPage.isOrderPlacedWindowAppearAfterFormFill(firstName, secondName, address,
                 metroStation, phone, date, rentTermOptionNumber, isBlack, isGrey, comment);
-        assertTrue(isOrderPlaced);
+        assertTrue("Невозможно подтвердить заказ", isOrderPlaced);
     }
 
     @After
